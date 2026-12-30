@@ -11,8 +11,16 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.7" }
+      - name: Load signing key
+        env: { KEY: "${{ secrets.KEYSTORE }}" }
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::Add the KEYSTORE secret first"; exit 1; fi
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.jks"
       - run: unzip -o everwhim-android-source.zip -d src
       - run: cd src && gradle assembleDebug --no-daemon
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/key.jks
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
       - run: cp src/app/build/outputs/apk/debug/app-debug.apk everwhim.apk
       - run: gh release create "build-${{ github.run_number }}" everwhim.apk --title "everwhim build ${{ github.run_number }}" --notes "Test build"
         env: { GH_TOKEN: "${{ github.token }}" }
