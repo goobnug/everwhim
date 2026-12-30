@@ -1,0 +1,30 @@
+EVERWHIM SETUP (one time, free)
+
+1. Go to console.firebase.google.com, sign in with Google, create a project named everwhim.
+   You are the owner of this project.
+2. Project settings > Your apps > Web (</>) > register "everwhim".
+   Copy apiKey, authDomain, projectId and appId into config.js.
+3. Authentication > Get started > Sign-in method > enable Email/Password. Then Add new provider > Google > Enable, choose your support email, Save.
+4. Firestore Database > Create database > production mode.
+   Open the Rules tab, replace everything with the text of firestore.rules, Publish.
+5. On github.com, create a public repository named everwhim. Upload all these files.
+   Settings > Pages > Deploy from a branch > main > / (root) > Save.
+6. Firebase > Authentication > Settings > Authorised domains > add YOURUSERNAME.github.io
+7. Open https://YOURUSERNAME.github.io/everwhim/ and create your own account.
+
+MAKE YOURSELF OWNER IN THE APP
+8. Firebase > Authentication > Users: copy your User UID.
+9. Firestore > Data > Start collection: admins. Document ID: your UID.
+   Add any field (owner = true). Save, then reload the app.
+
+YOUR ACCESS TO EVERYTHING
+- In the app: Owner panel > Show all users (email, Instagram, pictures, delete data).
+- Firebase console: all accounts and data. Delete or disable an account under Authentication.
+- GitHub: the app's code and schedule (the list at the top of app.js).
+  After editing files, reopen the app to get the update.
+- Passwords are never visible to anyone, including you.
+Keep two-step verification on your Google and GitHub accounts.
+
+INSTALL
+Android Chrome: menu > Add to Home screen > Install
+iPhone Safari: Share > Add to Home Screen
